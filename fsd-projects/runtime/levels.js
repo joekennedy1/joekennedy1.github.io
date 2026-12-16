@@ -40,6 +40,7 @@ const LEVELS = [
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "enemy", kind: "bug", x: 1600, y: groundY },
+      { type: "enemy", kind: "koopa", x: 1700, y: groundY },
       { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
       {
         type: "platform",
@@ -73,6 +74,8 @@ const LEVELS = [
     gameObjects: [
       { type: "obstacle", kind: "spikes", x: 1600, y: groundY },
       { type: "enemy", kind: "bug", x: 1600, y: groundY },
+      {type: "enemy", kind: "koopa", x: 1700, y: groundY },
+      {type: "enemy", kind: "spiny", x: 1800, y: groundY },
       { type: "powerup", kind: "healthUp", x: 1600, y: groundY - 50 },
       {
         type: "platform",
@@ -132,6 +135,40 @@ const DEFAULT_VALUES = {
   enemy: {
     bug: {
       imageUrl: "images/interactable/bug.png",
+      width: 75,
+      height: 75,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 1,
+      collect: false,
+    },
+    koopa: {
+      imageUrl: "images/interactable/koopa.png",
+      width: 75,
+      height: 75,
+      hitWidth: 75,
+      hitHeight: 75,
+      speedX: 0,
+      speedY: 0,
+      minY: 0,
+      maxY: groundY - 75,
+      contactHealthChange: -30,
+      contactScoreChange: 0,
+      projectileHealthChange: 0,
+      projectileScoreChange: 50,
+      hp: 2,
+      collect: false,
+    },
+    spiny: {
+      imageUrl: "images/interactable/spiny.png",
       width: 75,
       height: 75,
       hitWidth: 75,

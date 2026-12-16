@@ -118,6 +118,13 @@ for(var i = 0; i < gameObjects.length; i++){
     handleHallebotGenericCollision(i)
    }
    }
+
+   // start the death animation once health runs out
+  if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
+    currentAnimationType = animationTypes.frontDeath;
+    frameIndex = 0;
+  }
+
 }
 
 }
