@@ -114,19 +114,16 @@ function handleHallebotGenericCollisions() {
 for(var i = 0; i < gameObjects.length; i++){
     var currentObject = gameObjects[i]
    if(currentObject.type !== "platform"){
-   if(isGenericCollision(currentObject) === true){
-    handleHallebotGenericCollision(i)
+    if(isGenericCollision(currentObject) === true){
+      handleHallebotGenericCollision(i)
+    }
    }
-   }
-
-   // start the death animation once health runs out
+}
+// start the death animation once health runs out
   if (health <= 0 && currentAnimationType !== animationTypes.frontDeath) {
     currentAnimationType = animationTypes.frontDeath;
     frameIndex = 0;
   }
-
-}
-
 }
 
 function triggerLevelTransition() {
